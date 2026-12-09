@@ -1,15 +1,17 @@
 # Decorators
 
-def log_call(function):
-    def wrapper(*args, **kwargs):
+from typing import Callable
+
+def log_call[**P, R](function: Callable[P, R]) -> Callable[P, R]:
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
         print("calling the function")
-        result = function(*args, *kwargs)
+        result = function(*args, **kwargs)
         print("finished the function")
         return result
     return wrapper
 
 @log_call
-def sum(a, b):
+def sum(a: int, b: int) -> int:
     return a+b
 
 print(sum(1,2))
@@ -20,9 +22,9 @@ import time
 
 from functools import wraps
 
-def timer(function):
+def timer[**P, R](function: Callable[P, R]) -> Callable[P, R]:
     @wraps(function)
-    def wrapper(*args, **kwargs):
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
         start_time = time.time()
         result = function(*args, **kwargs)
         end_time = time.time() - start_time
@@ -32,7 +34,7 @@ def timer(function):
 
 @timer
 def slow_function():
-    for i in range(1000000):
+    for _ in range(1000000):
         pass
 
 print(slow_function.__name__)

@@ -191,7 +191,7 @@ logs = [
 def main():
     from collections import deque
 
-    queue = deque()
+    queue: deque[int] = deque()
 
     queue.append(1)
     queue.append(1)

@@ -1,9 +1,5 @@
 {
-    "python-envs.defaultEnvManager": "ms-python.python:system",
-    "python.analysis.typeCheckingMode": "strict",
+    "python-envs.defaultEnvManager": "ms-python.python:venv",
     "python.analysis.autoImportCompletions": true,
-    "python.defaultInterpreterPath": "/usr/bin/python3",
-    "python.analysis.extraPaths": [
-        "/Users/deepak/Library/Python/3.9/lib/python/site-packages"
-    ]
+    "python.defaultInterpreterPath": "${workspaceFolder}/bin/python"
 }

@@ -100,7 +100,7 @@ import time
 
 
 @contextmanager
-def timer(name):
+def timer(name: str):
     start_time = time.time()
     print(f"{name} started")
     try:

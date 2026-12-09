@@ -74,17 +74,17 @@ Has __repr__
 '''
 
 class LLMCostCalculator:
-    def __init__(self, temp, model):
+    def __init__(self, temp: float, model: str):
         self.temp = temp
         self.model = model
     
-    def __call__(self, value):
+    def __call__(self, value: int) -> float:
         return self.temp * value
     
     def __repr__(self):
         return f"LLMCostCalculator({self.temp}, {self.model})"
         
-    def __add__(self, other):
+    def __add__(self, other: "LLMCostCalculator"):
         return LLMCostCalculator(self.temp+other.temp, 'combined')
         
         
@@ -103,7 +103,7 @@ def main1():
 Instead of writing get_name() / set_name() like Java, Python uses @property:'''
 
 class User:
-    def __init__(self, first, last):
+    def __init__(self, first: str, last: str):
         self.first = first
         self.last = last
     
@@ -112,14 +112,10 @@ class User:
         return f"{self.first} {self.last}"
     
     @full_name.setter
-    def full_name(self, value):
+    def full_name(self, value: str):
         first, last = value.split(" ")
         self.first = first
         self.last = last
-
-    @full_name.getter
-    def full_name(self, value):
-        return f"{self.first} {self.last}"
 
 def main2():
     u = User("Deepak", "Raju")
@@ -138,7 +134,7 @@ Read-only properties — just skip the setter
 '''
 
 class APIConfig:
-    def __init__(self, key):
+    def __init__(self, key: str):
         self._key = key    # _ means "private by convention"
     
     @property
@@ -318,4 +314,4 @@ def main():
     print(resp)                  # shows all fields
     print(resp.model)            # "gpt-4o"
     print(resp.cost_per_token)   # 0.03
-    resp.content = "new"         # should raise error (frozen)
+    resp.content = "new"         # should raise error (frozen)  # pyright: ignore[reportAttributeAccessIssue]

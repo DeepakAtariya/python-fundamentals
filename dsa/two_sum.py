@@ -4,7 +4,7 @@
 
 # Constraint: exactly one solution exists
 
-def solution(input:list, target:int) -> list: 
+def solution(input:list[int], target:int) -> list[int]: 
     index1 = -1 
     index2 = -1
     for i in range(len(input)):
@@ -24,8 +24,8 @@ def solution(input:list, target:int) -> list:
     return [index1, index2]
 
 
-def betterSolution(nums: list, target: int)-> list:
-    checked = {}
+def betterSolution(nums: list[int], target: int)-> list[int]:
+    checked: dict[int, int] = {}
     for i, num in enumerate(nums):
         findItem = target - num
         if findItem in checked:

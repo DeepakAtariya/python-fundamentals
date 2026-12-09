@@ -8,7 +8,7 @@
 
 def solution(parantheses: str) -> bool:
 
-    stack = []
+    stack: list[str] = []
     matches = { '(':')', '{':'}', '[':']' }
     
     for char in parantheses:
@@ -19,6 +19,8 @@ def solution(parantheses: str) -> bool:
                 if not stack or matches[stack[-1]] != char:
                     return False    
                 stack.pop()
+            case _:
+                pass
 
     return len(stack) == 0
         

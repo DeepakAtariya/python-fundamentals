@@ -17,8 +17,8 @@ class Solution:
 
         return True
     
-    def prepare(self, string: str) -> dict:
-        table = dict()
+    def prepare(self, string: str) -> dict[str, int]:
+        table: dict[str, int] = {}
         for char in string:
             if char in table:
                 table[char] = table[char] + 1

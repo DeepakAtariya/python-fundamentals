@@ -49,15 +49,15 @@ from typing import List
 nums = [1,1,1,2,2,3]
 k = 2
 
-def solution (nums: list, k:int):
-    hash_table: dict = {}
+def solution (nums: list[int], k:int):
+    hash_table: dict[int, int] = {}
     for i in range(len(nums)) :
         if nums[i] in hash_table:
             hash_table[nums[i]] = hash_table[nums[i]] + 1
         else:
             hash_table[nums[i]] = 1
-    found_keys = []
-    for q in range(k):
+    found_keys: list[int] = []
+    for _ in range(k):
         max: int = 0
         key_of_max: int = -1
         for key, value in hash_table.items():
@@ -75,14 +75,14 @@ solution(nums, k)
 
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        hash_table: dict = {}
+        hash_table: dict[int, int] = {}
         for i in range(len(nums)) :
             if nums[i] in hash_table:
                 hash_table[nums[i]] = hash_table[nums[i]] + 1
             else:
                 hash_table[nums[i]] = 1
-            found_keys = []
-        for q in range(k):
+        found_keys: list[int] = []
+        for _ in range(k):
             max: int = 0
             key_of_max: int = -1
             for key, value in hash_table.items():

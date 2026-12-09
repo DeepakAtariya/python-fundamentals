@@ -3,8 +3,8 @@
 
 from collections import defaultdict
 
-def solution(strings: list) -> bool:
-    group_anagram = defaultdict(list)
+def solution(strings: list[str]) -> list[list[str]]:
+    group_anagram: defaultdict[str, list[str]] = defaultdict(list)
     
     for i in range(len(strings)):
         sortedStr = str(sorted(strings[i]))
