@@ -1,7 +1,1 @@
-openai
-anthropic
-python-dotenv
-numpy
-tiktoken
-scikit-learn
-sentence-transformers
+# No third-party packages needed: everything here uses the Python standard library.

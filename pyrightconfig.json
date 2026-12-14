@@ -1,12 +1,11 @@
 {
-    "include": ["core_python", "dsa", "llm"],
+    "include": ["core_python", "dsa"],
     "typeCheckingMode": "strict",
     "venvPath": ".",
     "venv": ".",
     "executionEnvironments": [
         { "root": "core_python" },
         { "root": "dsa" },
-        { "root": "llm/foundation/2-embeddings" },
         { "root": "." }
     ]
 }

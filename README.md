@@ -1,82 +1,54 @@
-# LLM Tutorial in Python — Learn Large Language Models Step by Step
+# Python Fundamentals: Learn Core Python & DSA Step by Step
 
-**Learn LLMs with Python, from the ground up:** tokens, embeddings, semantic search, chat completion APIs, streaming, multi-provider wrappers, structured outputs, and prompt engineering — with small, runnable code examples and plain-English notes.
+**Core Python concepts and data-structures & algorithms problems, one runnable file per topic.** Written while learning, so each file is small, commented, and easy to experiment with.
 
-> 📅 **Updated daily.** I'm learning LLM engineering in public and push what I learn every day. ⭐ Star or 👀 watch the repo to follow along as new lessons land.
-
----
-
-## Who this is for
-
-- Python developers who want to **start building with LLMs** (ChatGPT-style apps, RAG, AI agents).
-- Beginners who want to understand **how LLMs work under the hood** — not just call an API.
-- Anyone preparing for **AI / LLM engineer** roles.
-
-You only need basic Python. Every lesson is a short script you can run and modify.
+> 📅 **Learning in public, updated regularly.** ⭐ Star or 👀 watch the repo to follow along.
+>
+> Learning LLMs? That lives in its own repo: **[learn-llm-with-atariya](https://github.com/DeepakAtariya/learn-llm-with-atariya)**.
 
 ---
 
-## 📚 Learning path
+## 🐍 Core Python (`core_python/`)
 
-### Part 1 — LLM Foundations (`llm/foundation/`)
+| Topic | File | What you'll learn |
+|-------|------|-------------------|
+| **Fundamentals** | [`python_fundamentals.py`](core_python/python_fundamentals.py) | Scope, variables, functions, the basics that everything else builds on |
+| **Advanced OOP** | [`advanced_oops.py`](core_python/advanced_oops.py) | Classes, inheritance, dunder methods, dataclasses |
+| **Decorators** | [`decorator.py`](core_python/decorator.py) | Functions that wrap functions, `functools.wraps`, decorators with arguments |
+| **Generators & iterators** | [`generators_and_terators.py`](core_python/generators_and_terators.py) | `yield`, lazy evaluation, the iterator protocol |
+| **Context managers** | [`context_managers.py`](core_python/context_managers.py) | `with`, `__enter__` / `__exit__`, `contextlib` |
+| **Collections module** | [`collections_modules.py`](core_python/collections_modules.py) | `Counter`, `defaultdict`, `deque`, `namedtuple` |
 
-| # | Topic | What you'll learn | Files |
-|---|-------|-------------------|-------|
-| 1 | **Tokens & tokenization** | What a token is, counting tokens with `tiktoken`, context windows, cost estimation, the *Lost in the Middle* paper | [`1-token`](llm/foundation/1-token) |
-| 2 | **Embeddings** | Text → vectors, cosine similarity, similarity ranking, clustering similar text, building a mini semantic search | [`2-embeddings`](llm/foundation/2-embeddings) |
-| 3 | **Chat Completion API** | Plain chat CLI, streaming responses, token usage & pricing, a **provider-agnostic wrapper** (Groq, Ollama, OpenAI-compatible) | [`3-chat_completion_api`](llm/foundation/3-chat_completion_api) |
-| 4 | **Structured outputs & prompt engineering** | Getting reliable JSON from LLMs, prompt basics, few-shot prompting, reasoning prompts, prompt iteration | [`4-structured_format`](llm/foundation/4-structured_format) |
+## 🧩 Data Structures & Algorithms (`dsa/`)
 
-🚧 **Coming next:** RAG (retrieval-augmented generation), vector databases, function / tool calling, AI agents, evaluation, and fine-tuning basics.
-
-### Part 2 — Python essentials for LLM engineers (`core_python/`)
-
-The Python features you'll keep meeting in LLM codebases: advanced OOP, decorators, generators & iterators, context managers, and the `collections` module.
-
-### Part 3 — DSA warm-ups (`dsa/`)
-
-Interview-style problems (Two Sum, Group Anagrams, Top K Frequent Elements, Valid Parentheses, Product of Array Except Self) to keep problem-solving sharp.
+| Problem | File | Pattern |
+|---------|------|---------|
+| Two Sum | [`two_sum.py`](dsa/two_sum.py) | Hash map |
+| Valid Anagram | [`anagram.py`](dsa/anagram.py) | Counting |
+| Group Anagrams | [`group_anagram.py`](dsa/group_anagram.py) | Hash map of sorted keys |
+| Top K Frequent Elements (LeetCode 347) | [`347_top_k_elements.py`](dsa/347_top_k_elements.py) | Bucket sort / heap |
+| Product of Array Except Self | [`self_product.py`](dsa/self_product.py) | Prefix & suffix products |
+| Valid Parentheses | [`valid_paranthese.py`](dsa/valid_paranthese.py) | Stack |
 
 ---
 
-## ⚙️ Setup
+## ⚙️ Run it
+
+Python 3.10+ and nothing else: everything uses the standard library.
 
 ```bash
-git clone https://github.com/DeepakAtariya/llm-tutorial-python.git
-cd llm-tutorial-python
+git clone https://github.com/DeepakAtariya/python-fundamentals.git
+cd python-fundamentals
 
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+python core_python/decorator.py
+python dsa/two_sum.py
 ```
 
-Create a `.env` file in the project root with your API keys (it's git-ignored — never commit keys):
-
-```env
-GROQ_API_KEY=your_groq_key        # free tier at https://console.groq.com
-GROQ_MODEL=llama-3.1-8b-instant
-PROVIDER=groq                     # or: ollama (runs locally, no key needed)
-OLLAMA_MODEL=llama3.1
-```
-
-Run any lesson directly, for example:
-
-```bash
-python llm/foundation/1-token/token.py
-python llm/foundation/3-chat_completion_api/streaming_chat_completion.py
-```
-
----
-
-## 🛠️ Tech used
-
-Python · OpenAI SDK · Anthropic SDK · Groq · Ollama · tiktoken · sentence-transformers · scikit-learn · NumPy
-
----
+The code is type-checked with Pyright in strict mode (see [`pyrightconfig.json`](pyrightconfig.json)).
 
 ## 🤝 Contributing
 
-Found a bug, a clearer explanation, or a topic you'd like covered? Open an issue or a pull request — beginners welcome.
+Spotted a bug or a clearer way to explain something? Open an issue or a pull request; beginners welcome.
 
 ## 📄 License
 
