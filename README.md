@@ -4,7 +4,7 @@
 
 > 📅 **Learning in public, updated regularly.** ⭐ Star or 👀 watch the repo to follow along.
 >
-> Learning LLMs? That lives in its own repo: **[learn-llm-with-atariya](https://github.com/DeepakAtariya/learn-llm-with-atariya)**.
+> Learning LLMs? That lives in its own repo: **[learn-llm-python](https://github.com/DeepakAtariya/learn-llm-python)**.
 
 ---
 
